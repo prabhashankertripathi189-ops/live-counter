@@ -1,0 +1,23 @@
+name: Flask Redis CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Code Checkout Karo
+        uses: actions/checkout@v4
+
+      - name: 2. Python Syntax Check Karo
+        run: |
+          python3 -m py_compile app.py
+          echo "Python syntax bilkul sahi hai!"
+
+      - name: 3. Docker Compose File Validate Karo
+        run: |
+          docker compose config
+          echo "Docker Compose file valid hai!"
